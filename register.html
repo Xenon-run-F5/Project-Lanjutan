@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="RevTech - Your premier technology magazine platform">
+    <title>RevTech | Register</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <script>
+        try { document.body.classList.add('reduced-animations'); } catch (e) { console.warn(e); }
+    </script>
+    <!-- Header -->
+    <header class="magazine-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="logo">
+                    <i class="fas fa-microchip" aria-hidden="true"></i>
+                    <a href="index.html" class="logo-link">
+                        <span class="logo-main">RevTech</span>
+                    </a>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <div class="nav-container">
+                    <ul class="nav-menu">
+                        <li><a href="index.html" class="nav-link">
+                            <i class="fas fa-sign-in-alt"></i>
+                            <span>Login</span>
+                        </a></li>
+                        <li><a href="home.html" class="nav-link">
+                            <i class="fas fa-home"></i>
+                            <span>Home</span>
+                        </a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Register Page -->
+        <section id="registerPage" class="auth-container">
+            <h2 style="text-align: center;">Join RevTech Community</h2>
+            
+            <div class="role-selection">
+                <div class="role-option selected" data-role="Reader">
+                    <i class="fas fa-user" aria-hidden="true"></i>
+                    <div>Reader</div>
+                </div>
+                <div class="role-option" data-role="Tech Writer">
+                    <i class="fas fa-pen-nib" aria-hidden="true"></i>
+                    <div>Tech Writer</div>
+
+                </div>
+            </div>
+
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerUsername">
+                        Username 
+                        <span style="color: var(--accent)">*</span>
+                    </label>
+                    <input type="text" id="registerUsername" placeholder="Choose a unique username" required>
+                    <small style="color: var(--text-muted); font-size: 12px;">This will be your public display name</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerEmail">
+                        Email Address 
+                        <span style="color: var(--accent)">*</span>
+                    </label>
+                    <input type="email" id="registerEmail" placeholder="your.email@example.com" required>
+                </div>
+
+                <!-- Author ID Field - Only shown for Tech Writer role -->
+                <div class="form-group" id="authorIdGroup" style="display: none;">
+                    <label for="authorId">
+                        Author ID 
+                        <span style="color: var(--accent)">*</span>
+                    </label>
+                    <input type="text" id="authorId" placeholder="Enter your professional author ID">
+                    <small style="color: var(--text-muted); font-size: 12px;">
+                        Required for verification as Tech Writer. This ID will be displayed with your articles.
+                    </small>
+                    
+                    <!-- Request Author ID Link -->
+                    <div style="margin-top: 10px;">
+                        <a href="#" id="requestAuthorIdLink" style="color: var(--secondary); text-decoration: none; font-size: 12px;">
+                            <i class="fas fa-envelope"></i>
+                            Don't have an Author ID? Request one
+                        </a>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerPassword">
+                        Password 
+                        <span style="color: var(--accent)">*</span>
+                    </label>
+                    <input type="password" id="registerPassword" placeholder="Create a strong password" required>
+                    <span class="password-toggle" id="toggleRegisterPassword1" role="button" aria-label="Toggle password visibility">
+                        <i class="fas fa-eye" aria-hidden="true"></i>
+                    </span>
+                    <small style="color: var(--text-muted); font-size: 12px;">
+                        Use at least 8 characters with mix of letters, numbers and symbols
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">
+                        Confirm Password 
+                        <span style="color: var(--accent)">*</span>
+                    </label>
+                    <input type="password" id="confirmPassword" placeholder="Re-enter your password" required>
+                    <span class="password-toggle" id="toggleRegisterPassword2" role="button" aria-label="Toggle password visibility">
+                        <i class="fas fa-eye" aria-hidden="true"></i>
+                    </span>
+                </div>
+
+                <div class="form-group" style="margin-top: 25px;">
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px;">
+                        Create Account
+                    </button>
+                </div>
+
+                <div style="text-align: center; margin-top: 20px;">
+                    <p style="color: var(--text-muted);">
+                        Already have an account? 
+                        <a href="index.html" style="color: var(--secondary); text-decoration: none; font-weight: 600;">
+                            Sign In
+                        </a>
+                    </p>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <!-- Request Author ID Modal -->
+    <div id="requestAuthorIdModal" class="modal">
+        <div class="modal-content">
+            <span class="close" aria-label="Close modal">&times;</span>
+            <h2>Request Author ID</h2>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">
+                To register as a Tech Writer, you need an Author ID. Enter your email address and we'll send you a unique Author ID.
+            </p>
+            <form id="requestAuthorIdForm">
+                <div class="form-group">
+                    <label for="requestEmail">Email Address</label>
+                    <input type="email" id="requestEmail" placeholder="Enter your email address" required>
+                </div>
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="writingExperience">Writing Experience</label>
+                    <textarea id="writingExperience" placeholder="Briefly describe your writing experience..." rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Send Author ID Request</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Author ID Sent Modal -->
+    <div id="authorIdSentModal" class="modal">
+        <div class="modal-content">
+            <span class="close" aria-label="Close modal">&times;</span>
+            <div style="text-align: center; padding: 20px;">
+                <i class="fas fa-envelope-circle-check" style="font-size: 48px; color: var(--success); margin-bottom: 20px;"></i>
+                <h2>Author ID Sent!</h2>
+                <p style="color: var(--text-muted); margin-bottom: 20px;">
+                    We've sent your unique Author ID to your email address. Please check your inbox and use it to complete your registration as a Tech Writer.
+                </p>
+                <div id="generatedAuthorId" style="background: var(--dark-medium); padding: 15px; border-radius: 8px; margin: 20px 0; font-family: monospace; font-size: 18px; font-weight: bold; color: var(--success);">
+                    <!-- Generated Author ID will appear here -->
+                </div>
+                <button class="btn btn-primary" onclick="closeAuthorIdSentModal()">Continue Registration</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Store generated author IDs temporarily
+        let generatedAuthorIds = JSON.parse(localStorage.getItem('generatedAuthorIds')) || {};
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is already logged in
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (currentUser) {
+                window.location.href = 'home.html';
+            }
+
+            // Role selection functionality
+            document.querySelectorAll('.role-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove selected class from all options
+                    document.querySelectorAll('.role-option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    
+                    // Show/hide author ID field based on selected role
+                    const authorIdGroup = document.getElementById('authorIdGroup');
+                    const authorIdInput = document.getElementById('authorId');
+                    
+                    if (this.dataset.role === 'Tech Writer') {
+                        authorIdGroup.style.display = 'block';
+                        authorIdInput.required = true;
+                    } else {
+                        authorIdGroup.style.display = 'none';
+                        authorIdInput.required = false;
+                        authorIdInput.value = ''; // Clear the field when switching to Reader
+                    }
+                });
+            });
+
+            // Request Author ID link
+            document.getElementById('requestAuthorIdLink').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('requestAuthorIdModal').style.display = 'block';
+            });
+
+            // Form submission
+            document.getElementById('registerForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                handleRegister();
+            });
+
+            // Request Author ID form
+            document.getElementById('requestAuthorIdForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                handleAuthorIdRequest();
+            });
+
+            // Password toggle functionality
+            document.getElementById('toggleRegisterPassword1').addEventListener('click', function() {
+                const input = document.getElementById('registerPassword');
+                const icon = this.querySelector('i');
+                togglePasswordVisibility(input, icon);
+            });
+
+            document.getElementById('toggleRegisterPassword2').addEventListener('click', function() {
+                const input = document.getElementById('confirmPassword');
+                const icon = this.querySelector('i');
+                togglePasswordVisibility(input, icon);
+            });
+
+            // Close modals
+            document.querySelectorAll('.close').forEach(closeBtn => {
+                closeBtn.addEventListener('click', function() {
+                    document.getElementById('requestAuthorIdModal').style.display = 'none';
+                    document.getElementById('authorIdSentModal').style.display = 'none';
+                });
+            });
+
+            // Close modals when clicking outside
+            window.addEventListener('click', function(e) {
+                if (e.target === document.getElementById('requestAuthorIdModal')) {
+                    document.getElementById('requestAuthorIdModal').style.display = 'none';
+                }
+                if (e.target === document.getElementById('authorIdSentModal')) {
+                    document.getElementById('authorIdSentModal').style.display = 'none';
+                }
+            });
+
+            // Real-time password strength check
+            document.getElementById('registerPassword').addEventListener('input', function() {
+                checkPasswordStrength(this.value);
+            });
+        });
+
+        function togglePasswordVisibility(input, icon) {
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'fas fa-eye-slash';
+            } else {
+                input.type = 'password';
+                icon.className = 'fas fa-eye';
+            }
+        }
+
+        function checkPasswordStrength(password) {
+            const strengthIndicator = document.getElementById('passwordStrength') || createPasswordStrengthIndicator();
+            
+            let strength = 0;
+            let feedback = '';
+            
+            if (password.length >= 8) strength++;
+            if (/[A-Z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^A-Za-z0-9]/.test(password)) strength++;
+            
+            switch(strength) {
+                case 0:
+                case 1:
+                    feedback = 'Weak';
+                    strengthIndicator.style.color = 'var(--accent)';
+                    break;
+                case 2:
+                    feedback = 'Fair';
+                    strengthIndicator.style.color = 'var(--warning)';
+                    break;
+                case 3:
+                    feedback = 'Good';
+                    strengthIndicator.style.color = 'var(--info)';
+                    break;
+                case 4:
+                    feedback = 'Strong';
+                    strengthIndicator.style.color = 'var(--success)';
+                    break;
+            }
+            
+            strengthIndicator.textContent = `Password strength: ${feedback}`;
+        }
+
+        function createPasswordStrengthIndicator() {
+            const formGroup = document.getElementById('registerPassword').closest('.form-group');
+            const strengthIndicator = document.createElement('small');
+            strengthIndicator.id = 'passwordStrength';
+            strengthIndicator.style.fontSize = '12px';
+            strengthIndicator.style.marginTop = '5px';
+            strengthIndicator.style.display = 'block';
+            formGroup.appendChild(strengthIndicator);
+            return strengthIndicator;
+        }
+
+        function handleAuthorIdRequest() {
+            const email = document.getElementById('requestEmail').value.trim();
+            const fullName = document.getElementById('fullName').value.trim();
+            
+            if (!email || !fullName) {
+                showToast('Please fill in all required fields', 'error');
+                return;
+            }
+
+            if (!isValidEmail(email)) {
+                showToast('Please enter a valid email address', 'error');
+                return;
+            }
+
+            // Generate unique Author ID
+            const authorId = generateAuthorId();
+            
+            // Store the generated Author ID with email
+            generatedAuthorIds[email] = {
+                authorId: authorId,
+                fullName: fullName,
+                timestamp: new Date().toISOString(),
+                used: false
+            };
+            
+            localStorage.setItem('generatedAuthorIds', JSON.stringify(generatedAuthorIds));
+
+            // Simulate sending email (in real app, this would be an API call)
+            simulateSendAuthorIdEmail(email, authorId, fullName);
+
+            // Show success modal
+            document.getElementById('generatedAuthorId').textContent = authorId;
+            document.getElementById('requestAuthorIdModal').style.display = 'none';
+            document.getElementById('authorIdSentModal').style.display = 'block';
+
+            // Clear the form
+            document.getElementById('requestAuthorIdForm').reset();
+        }
+
+        function generateAuthorId() {
+            const prefix = 'AUTH';
+            const timestamp = Date.now().toString(36).toUpperCase();
+            const random = Math.random().toString(36).substring(2, 5).toUpperCase();
+            return `${prefix}${timestamp}${random}`;
+        }
+
+        function simulateSendAuthorIdEmail(email, authorId, fullName) {
+            // In a real application, this would be an API call to your backend
+            console.log(`Sending Author ID to ${email}:`);
+            console.log(`Author ID: ${authorId}`);
+            console.log(`Recipient: ${fullName}`);
+            
+            // Simulate email sending delay
+            setTimeout(() => {
+                console.log(`Author ID email sent successfully to ${email}`);
+            }, 1000);
+        }
+
+        function closeAuthorIdSentModal() {
+            document.getElementById('authorIdSentModal').style.display = 'none';
+            
+            // Auto-fill the Author ID field if user is on Tech Writer role
+            const selectedRole = document.querySelector('.role-option.selected').dataset.role;
+            if (selectedRole === 'Tech Writer') {
+                const email = document.getElementById('registerEmail').value;
+                if (email && generatedAuthorIds[email]) {
+                    document.getElementById('authorId').value = generatedAuthorIds[email].authorId;
+                }
+            }
+        }
+
+        function handleRegister() {
+            // Get form values
+            const username = document.getElementById('registerUsername').value.trim();
+            const email = document.getElementById('registerEmail').value.trim();
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const role = document.querySelector('.role-option.selected').dataset.role;
+            const authorId = document.getElementById('authorId').value.trim();
+
+            // Validation
+            if (!username || !email || !password) {
+                showToast('Please fill in all required fields', 'error');
+                return;
+            }
+
+            if (username.length < 3) {
+                showToast('Username must be at least 3 characters long', 'error');
+                return;
+            }
+
+            if (!isValidEmail(email)) {
+                showToast('Please enter a valid email address', 'error');
+                return;
+            }
+
+            if (password.length < 8) {
+                showToast('Password must be at least 8 characters long', 'error');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showToast('Passwords do not match', 'error');
+                return;
+            }
+
+            if (role === 'Tech Writer') {
+                if (!authorId) {
+                    showToast('Author ID is required for Tech Writers', 'error');
+                    return;
+                }
+
+                // Verify Author ID
+                if (!verifyAuthorId(email, authorId)) {
+                    showToast('Invalid Author ID or email mismatch', 'error');
+                    return;
+                }
+            }
+
+            // Check if username already exists
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            if (users.find(u => u.username.toLowerCase() === username.toLowerCase())) {
+                showToast('Username already exists. Please choose a different one.', 'error');
+                return;
+            }
+
+            // Check if email already exists
+            if (users.find(u => u.email.toLowerCase() === email.toLowerCase())) {
+                showToast('Email address is already registered', 'error');
+                return;
+            }
+
+            // Check if author ID already exists (for Tech Writers)
+            if (role === 'Tech Writer' && users.find(u => u.authorId === authorId)) {
+                showToast('Author ID already exists. Please use a different one.', 'error');
+                return;
+            }
+
+            // Create new user object
+            const newUser = {
+                id: Date.now(),
+                username,
+                email,
+                password,
+                role,
+                authorId: role === 'Tech Writer' ? authorId : null,
+                bio: '',
+                avatar: null,
+                createdAt: new Date().toISOString(),
+                isVerified: role === 'Reader' // Readers are automatically verified
+            };
+
+            // Save user to localStorage
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+
+            // Mark Author ID as used
+            if (role === 'Tech Writer') {
+                generatedAuthorIds[email].used = true;
+                localStorage.setItem('generatedAuthorIds', JSON.stringify(generatedAuthorIds));
+            }
+
+            // Initialize user-specific data
+            initializeUserData(username);
+
+            showToast('Account created successfully!', 'success');
+            
+            // Redirect to login page after successful registration
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 2000);
+        }
+
+        function verifyAuthorId(email, authorId) {
+            const storedData = generatedAuthorIds[email];
+            return storedData && 
+                   storedData.authorId === authorId && 
+                   !storedData.used;
+        }
+
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        function initializeUserData(username) {
+            // Initialize bookmarks
+            const userBookmarks = JSON.parse(localStorage.getItem('userBookmarks')) || {};
+            userBookmarks[username] = [];
+            localStorage.setItem('userBookmarks', JSON.stringify(userBookmarks));
+
+            // Initialize reading history
+            const userHistory = JSON.parse(localStorage.getItem('userHistory')) || {};
+            userHistory[username] = [];
+            localStorage.setItem('userHistory', JSON.stringify(userHistory));
+
+            // Initialize user articles (for Tech Writers)
+            const userArticles = JSON.parse(localStorage.getItem('userArticles')) || {};
+            userArticles[username] = [];
+            localStorage.setItem('userArticles', JSON.stringify(userArticles));
+
+            // Initialize user profiles
+            const userProfiles = JSON.parse(localStorage.getItem('userProfiles')) || {};
+            userProfiles[username] = {
+                bio: '',
+                avatar: null,
+                joinDate: new Date().toISOString()
+            };
+            localStorage.setItem('userProfiles', JSON.stringify(userProfiles));
+        }
+
+        function showToast(message, type = 'success') {
+            // Remove existing toasts
+            document.querySelectorAll('.toast').forEach(toast => toast.remove());
+
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <i class="fas fa-${getToastIcon(type)}"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(toast);
+
+            // Trigger animation
+            setTimeout(() => toast.classList.add('show'), 10);
+
+            // Remove after 2 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+                toast.classList.add('hide');
+                setTimeout(() => {
+                    if (toast.parentNode) {
+                        document.body.removeChild(toast);
+                    }
+                }, 300);
+            }, 2000);
+        }
+
+        function getToastIcon(type) {
+            switch(type) {
+                case 'success': return 'check-circle';
+                case 'error': return 'exclamation-circle';
+                case 'warning': return 'exclamation-triangle';
+                case 'info': return 'info-circle';
+                default: return 'info-circle';
+            }
+        }
+
+        // Add some sample data for demonstration
+        function initializeSampleData() {
+            // Only initialize if no users exist
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            if (users.length === 0) {
+                const sampleUsers = [
+                    {
+                        id: 1,
+                        username: 'tech_reader',
+                        email: 'reader@example.com',
+                        password: 'password123',
+                        role: 'Reader',
+                        authorId: null,
+                        bio: 'Technology enthusiast and avid reader',
+                        avatar: null,
+                        createdAt: new Date().toISOString(),
+                        isVerified: true
+                    },
+                    {
+                        id: 2,
+                        username: 'tech_writer',
+                        email: 'writer@example.com',
+                        password: 'password123',
+                        role: 'Tech Writer',
+                        authorId: 'AUTH001',
+                        bio: 'Professional technology writer',
+                        avatar: null,
+                        createdAt: new Date().toISOString(),
+                        isVerified: true
+                    }
+                ];
+                
+                localStorage.setItem('users', JSON.stringify(sampleUsers));
+                
+                // Initialize sample data for these users
+                sampleUsers.forEach(user => {
+                    initializeUserData(user.username);
+                });
+            }
+        }
+
+        // Initialize sample data when page loads
+        initializeSampleData();
+    </script>
+
+    <style>
+        /* Additional styles for the register page */
+        .role-option small {
+            display: block;
+            margin-top: 5px;
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .role-option {
+            padding: 20px 15px;
+            text-align: center;
+        }
+
+        .role-option i {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .auth-container {
+            max-width: 450px;
+        }
+
+        .form-group small {
+            display: block;
+            margin-top: 5px;
+        }
+
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: var(--success);
+            color: var(--text-light);
+            padding: 16px 24px;
+            border-radius: 8px;
+            z-index: 1000;
+            box-shadow: 0 4px 12px var(--shadow-medium);
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.3s ease;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.error {
+            background-color: var(--accent);
+        }
+
+        .toast.info {
+            background-color: var(--info);
+        }
+
+        .toast.warning {
+            background-color: var(--warning);
+            color: var(--text-primary);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.8);
+        }
+
+        .modal-content {
+            background-color: var(--primary-dark);
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 25px var(--shadow-medium);
+            position: relative;
+            border: 1px solid var(--border-medium);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .close {
+            color: var(--text-muted);
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            position: absolute;
+            top: 15px;
+            right: 15px;
+        }
+
+        .close:hover {
+            color: var(--text-primary);
+        }
+
+        @media (max-width: 768px) {
+            .role-selection {
+                flex-direction: column;
+            }
+            
+            .role-option {
+                padding: 15px 10px;
+            }
+            
+            .auth-container {
+                margin: 40px auto;
+                padding: 20px;
+            }
+            
+            .modal-content {
+                margin: 10% auto;
+                padding: 20px;
+            }
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="RevTech - Your premier technology magazine platform">
+    <title>RevTech | Article</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <script>
+        try { document.body.classList.add('reduced-animations'); } catch (e) { console.warn(e); }
+    </script>
+    <!-- Header -->
+    <header class="magazine-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="logo">
+                    <i class="fas fa-microchip" aria-hidden="true"></i>
+                    <a href="home.html" class="logo-link">
+                        <span class="logo-main">RevTech</span>
+
+                    </a>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <div class="nav-container">
+                    <ul class="nav-menu">
+                        <li><a href="home.html" class="nav-link">
+                            <i class="fas fa-home"></i>
+                            <span>Home</span>
+                        </a></li>
+                        <li><a href="create-article.html" id="createArticleBtn" class="nav-link create-btn" style="display: none;">
+                            <i class="fas fa-plus"></i>
+                            <span>Write Article</span>
+                        </a></li>
+                        <li><a href="#" id="profileToggle" class="nav-link profile-btn" style="display: none;">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="headerUsername">Profile</span>
+                        </a></li>
+                        <li><a href="#" id="logoutLink" class="nav-link logout-btn" style="display: none;">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Article Page -->
+        <article id="articlePage" class="article-page">
+            <div class="article-header">
+                <div class="article-image" id="articleImageDisplay">
+                    Technology Article
+                </div>
+                <h1 class="article-title" id="articleTitle">Article Title</h1>
+                <div class="article-meta">
+                    <div>
+                        <span id="articleAuthor">Author Name</span>
+                        <span id="articleAuthorId" style="display: none; color: var(--text-muted); font-size: 12px; margin-left: 10px;"></span>
+                    </div>
+                    <span id="articleDate">January 1, 2024</span>
+                </div>
+            </div>
+            <div class="article-content" id="articleContent">Article content will be displayed here.</div>
+            <div class="article-actions">
+                <div class="article-nav-buttons">
+                    <button class="btn btn-outline" id="prevArticleBtn">
+                        <i class="fas fa-chevron-left"></i>
+                        Previous Article
+                    </button>
+                    <button class="btn btn-outline" id="nextArticleBtn">
+                        Next Article
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div>
+                    <button class="btn btn-outline" id="bookmarkArticleBtn">
+                        <i class="fas fa-bookmark" aria-hidden="true"></i>
+                        <span id="bookmarkText">Bookmark</span>
+                    </button>
+                    <button class="btn btn-outline" id="editArticleBtn" style="display: none;">Edit Article</button>
+                </div>
+            </div>
+        </article>
+
+        <section class="article-comments" id="articleCommentsSection">
+            <h2>Komentar</h2>
+            <form id="commentForm" class="comment-form">
+                <textarea id="commentInput" rows="4" placeholder="Tulis komentar kamu..." required></textarea>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-paper-plane"></i>
+                    Kirim Komentar
+                </button>
+            </form>
+            <div class="comments-list" id="commentsList">
+                <p class="comments-empty">Belum ada komentar. Jadilah yang pertama!</p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('=== ARTICLE PAGE LOADED ===');
+            // Check if user is logged in
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            console.log('Current user:', currentUser);
+            if (!currentUser) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Update header
+            document.getElementById('headerUsername').textContent = currentUser.username;
+            document.getElementById('profileToggle').style.display = 'flex';
+            document.getElementById('logoutLink').style.display = 'flex';
+            
+            const normalizedRole = String(currentUser.role || '').trim().toLowerCase();
+            const isTechWriter = normalizedRole === 'tech writer' || Boolean(currentUser.authorId);
+            if (isTechWriter && currentUser.role !== 'Tech Writer') {
+                currentUser.role = 'Tech Writer';
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            }
+            if (isTechWriter) {
+                document.getElementById('createArticleBtn').style.display = 'flex';
+            }
+
+            // Get article ID from URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const articleId = urlParams.get('id');
+            console.log('Article ID from URL:', articleId);
+            
+            if (!articleId) {
+                window.location.href = 'home.html';
+                return;
+            }
+
+            // Load article
+            const articles = JSON.parse(localStorage.getItem('articles')) || [];
+            console.log('All articles in storage:', articles);
+            const article = articles.find(a => String(a.id) === String(articleId));
+            console.log('Found article:', article);
+            
+            if (!article) {
+                window.location.href = 'home.html';
+                return;
+            }
+
+            // Display article
+            document.getElementById('articleTitle').textContent = article.title;
+            document.getElementById('articleAuthor').textContent = article.author;
+            document.getElementById('articleDate').textContent = new Date(article.date).toLocaleDateString();
+            document.getElementById('articleContent').textContent = article.content;
+
+            // Note: Author ID is not displayed for privacy protection in published articles
+
+            const articleImageDisplay = document.getElementById('articleImageDisplay');
+            if (article.image) {
+                articleImageDisplay.innerHTML = `<img src="${article.image}" alt="${article.title}">`;
+            } else {
+                articleImageDisplay.innerHTML = 'Technology Article';
+            }
+
+            // Check if article is bookmarked
+            const userBookmarks = JSON.parse(localStorage.getItem('userBookmarks')) || {};
+            const currentBookmarks = userBookmarks[currentUser.username] || [];
+            const isBookmarked = currentBookmarks.some(bm => bm.id === article.id);
+            
+            document.getElementById('bookmarkArticleBtn').innerHTML = `<i class="fas fa-${isBookmarked ? 'bookmark' : 'bookmark'}"></i><span>${isBookmarked ? 'Bookmarked' : 'Bookmark'}</span>`;
+
+            // Show edit button if user is the author
+            const showEdit = isTechWriter &&
+                (currentUser.username === article.author || currentUser.id === article.authorId);
+            document.getElementById('editArticleBtn').style.display = showEdit ? 'inline-block' : 'none';
+
+            // Add to reading history
+            addToHistory(article, currentUser.username);
+
+            // Event listeners
+            document.getElementById('prevArticleBtn').addEventListener('click', function() {
+                navigateArticle(-1, articleId);
+            });
+
+            document.getElementById('nextArticleBtn').addEventListener('click', function() {
+                navigateArticle(1, articleId);
+            });
+
+            document.getElementById('bookmarkArticleBtn').addEventListener('click', function() {
+                toggleBookmark(article, currentUser.username);
+            });
+
+            document.getElementById('editArticleBtn').addEventListener('click', function() {
+                window.location.href = `create-article.html?id=${article.id}`;
+            });
+
+            document.getElementById('commentForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                submitComment(article.id, currentUser);
+            });
+
+            document.getElementById('logoutLink').addEventListener('click', function(e) {
+                e.preventDefault();
+                localStorage.removeItem('currentUser');
+                window.location.href = 'index.html';
+            });
+
+            renderComments(article.id);
+        });
+
+        function navigateArticle(direction, currentArticleId) {
+            const articles = JSON.parse(localStorage.getItem('articles')) || [];
+            const currentIndex = articles.findIndex(a => String(a.id) === String(currentArticleId));
+            
+            if (currentIndex === -1) return;
+            
+            let nextIndex = currentIndex + direction;
+            
+            // Wrap around or show alert if at the end
+            if (nextIndex < 0) {
+                showToast('This is the first article', 'info');
+                return;
+            }
+            if (nextIndex >= articles.length) {
+                showToast('This is the last article', 'info');
+                return;
+            }
+            
+            const nextArticleId = articles[nextIndex].id;
+            window.location.href = `article.html?id=${nextArticleId}`;
+        }
+
+        function getCommentsStorageKey(articleId) {
+            return `articleComments:${String(articleId)}`;
+        }
+
+        function renderComments(articleId) {
+            const commentsList = document.getElementById('commentsList');
+            const comments = JSON.parse(localStorage.getItem(getCommentsStorageKey(articleId))) || [];
+
+            if (!comments.length) {
+                commentsList.innerHTML = '<p class="comments-empty">Belum ada komentar. Jadilah yang pertama!</p>';
+                return;
+            }
+
+            commentsList.innerHTML = comments
+                .slice()
+                .reverse()
+                .map(comment => `
+                    <div class="comment-item">
+                        <div class="comment-meta">
+                            <strong>${comment.username}</strong>
+                            <span>${new Date(comment.createdAt).toLocaleString()}</span>
+                        </div>
+                        <p>${comment.text}</p>
+                    </div>
+                `)
+                .join('');
+        }
+
+        function submitComment(articleId, currentUser) {
+            const input = document.getElementById('commentInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const storageKey = getCommentsStorageKey(articleId);
+            const comments = JSON.parse(localStorage.getItem(storageKey)) || [];
+
+            comments.push({
+                id: Date.now(),
+                username: currentUser.username || 'User',
+                text,
+                createdAt: new Date().toISOString()
+            });
+
+            localStorage.setItem(storageKey, JSON.stringify(comments));
+            input.value = '';
+            renderComments(articleId);
+            showToast('Komentar berhasil ditambahkan', 'success');
+        }
+
+        function addToHistory(article, username) {
+            const userHistory = JSON.parse(localStorage.getItem('userHistory')) || {};
+            const currentHistory = userHistory[username] || [];
+            
+            const existingIndex = currentHistory.findIndex(h => h.id === article.id);
+            if (existingIndex > -1) {
+                currentHistory.splice(existingIndex, 1);
+            }
+            
+            currentHistory.unshift({
+                id: article.id,
+                title: article.title,
+                author: article.author,
+                date: article.date,
+                category: article.category,
+                viewedAt: new Date().toISOString()
+            });
+            
+            if (currentHistory.length > 20) {
+                currentHistory.pop();
+            }
+            
+            userHistory[username] = currentHistory;
+            localStorage.setItem('userHistory', JSON.stringify(userHistory));
+        }
+
+        function toggleBookmark(article, username) {
+            console.log('=== BOOKMARK DEBUG START ===');
+            console.log('Article:', article);
+            console.log('Username:', username);
+            
+            try {
+                const userBookmarks = JSON.parse(localStorage.getItem('userBookmarks')) || {};
+                console.log('Current userBookmarks:', userBookmarks);
+                
+                const currentBookmarks = userBookmarks[username] || [];
+                console.log('Current bookmarks for user:', currentBookmarks);
+                
+                const bookmarkIndex = currentBookmarks.findIndex(bm => bm.id === article.id);
+                console.log('Bookmark index:', bookmarkIndex);
+                
+                if (bookmarkIndex > -1) {
+                    console.log('Removing bookmark...');
+                    currentBookmarks.splice(bookmarkIndex, 1);
+                    showToast('Article removed from bookmarks', 'info');
+                    document.getElementById('bookmarkArticleBtn').innerHTML = '<i class="fas fa-bookmark"></i><span>Bookmark</span>';
+                } else {
+                    console.log('Adding bookmark...');
+                    currentBookmarks.push({
+                        id: article.id,
+                        title: article.title,
+                        author: article.author,
+                        authorId: article.authorId,
+                        date: article.date,
+                        category: article.category,
+                        image: article.image
+                    });
+                    showToast('Article added to bookmarks', 'success');
+                    document.getElementById('bookmarkArticleBtn').innerHTML = '<i class="fas fa-bookmark"></i><span>Bookmarked</span>';
+                }
+                
+                userBookmarks[username] = currentBookmarks;
+                console.log('Updated userBookmarks:', userBookmarks);
+                
+                localStorage.setItem('userBookmarks', JSON.stringify(userBookmarks));
+                console.log('Saved to localStorage');
+                
+                const verify = JSON.parse(localStorage.getItem('userBookmarks'));
+                console.log('Verified from localStorage:', verify);
+                // Notify other pages/tabs (and home) that bookmarks updated
+                try {
+                    if ('BroadcastChannel' in window) {
+                        const bc = new BroadcastChannel('revtech-channel');
+                        bc.postMessage({ type: 'bookmarks-updated', username });
+                        bc.close();
+                        console.log('Broadcasted bookmarks-updated');
+                    }
+                } catch (bcErr) {
+                    console.warn('BroadcastChannel post failed', bcErr);
+                }
+                console.log('=== BOOKMARK DEBUG END ===');
+            } catch (error) {
+                console.error('ERROR in toggleBookmark:', error);
+                showToast('Error saving bookmark', 'error');
+            }
+        }
+
+        function showToast(message, type = 'success', title = null) {
+            // Remove existing toasts
+            document.querySelectorAll('.toast').forEach(toast => toast.remove());
+
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            const defaultTitles = {
+                success: 'Success',
+                error: 'Error',
+                info: 'Info',
+                warning: 'Warning'
+            };
+            
+            const displayTitle = title || defaultTitles[type] || 'Notification';
+            const icon = getToastIcon(type);
+            
+            toast.innerHTML = `
+                <div class="toast-icon-panel">
+                    <i class="fas fa-${icon}"></i>
+                </div>
+                <div class="toast-content">
+                    <div class="toast-header">
+                        <h3 class="toast-title">${displayTitle}</h3>
+                    </div>
+                    <p class="toast-message">${message}</p>
+                </div>
+                <button class="toast-close" onclick="this.closest('.toast').click()">&times;</button>
+            `;
+            
+            // Close on click
+            toast.addEventListener('click', function() {
+                toast.classList.remove('show');
+                toast.classList.add('hide');
+                setTimeout(() => {
+                    if (toast.parentNode) {
+                        document.body.removeChild(toast);
+                    }
+                }, 300);
+            });
+            
+            document.body.appendChild(toast);
+            
+            // Trigger animation
+            setTimeout(() => toast.classList.add('show'), 10);
+            
+            // Auto-dismiss after 3 seconds
+            setTimeout(() => {
+                if (toast.parentNode) {
+                    toast.classList.remove('show');
+                    toast.classList.add('hide');
+                    setTimeout(() => {
+                        if (toast.parentNode) {
+                            document.body.removeChild(toast);
+                        }
+                    }, 300);
+                }
+            }, 3000);
+        }
+
+        function getToastIcon(type) {
+            switch(type) {
+                case 'success': return 'check-circle';
+                case 'error': return 'times-circle';
+                case 'info': return 'info-circle';
+                case 'warning': return 'exclamation-triangle';
+                default: return 'info-circle';
+            }
+        }
+    </script>
+
+    <style>
+        .article-page {
+            max-width: 980px;
+            margin: 40px auto;
+            padding: 38px 44px;
+            border: 1px solid #e5e7eb;
+            border-radius: 20px;
+            background: #ffffff;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+        }
+
+        .article-header {
+            margin-bottom: 40px;
+        }
+
+        .article-image {
+            height: 400px;
+            background: #f3f4f6;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+        }
+
+        .article-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .article-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            color: #0f172a;
+            font-family: var(--font-heading);
+        }
+
+        .article-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #64748b;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 20px;
+        }
+
+        .article-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #1f2937;
+            margin-bottom: 40px;
+            white-space: pre-line;
+        }
+
+        .article-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+            gap: 15px;
+        }
+
+        .article-nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .article-nav-buttons .btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .article-comments {
+            max-width: 980px;
+            margin: 0 auto 44px;
+            padding: 28px 34px;
+            border: 1px solid #e5e7eb;
+            border-radius: 20px;
+            background: #ffffff;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+        }
+
+        .article-comments h2 {
+            margin: 0 0 18px;
+            color: #0f172a;
+            font-size: 1.6rem;
+        }
+
+        .comment-form {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .comment-form textarea {
+            width: 100%;
+            resize: vertical;
+            border: 1px solid #d1d5db;
+            border-radius: 12px;
+            padding: 12px 14px;
+            font: inherit;
+            color: #111827;
+            background: #ffffff;
+            min-height: 96px;
+        }
+
+        .comment-form textarea:focus {
+            outline: none;
+            border-color: #14b8a6;
+            box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.15);
+        }
+
+        .comments-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .comment-item {
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 12px 14px;
+            background: #f9fafb;
+        }
+
+        .comment-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 6px;
+            font-size: 0.88rem;
+            color: #6b7280;
+        }
+
+        .comment-item p {
+            margin: 0;
+            color: #111827;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .comments-empty {
+            margin: 0;
+            color: #6b7280;
+        }
+
+        @media (max-width: 768px) {
+            .article-page,
+            .article-comments {
+                padding: 20px;
+                border-radius: 14px;
+            }
+
+            .article-title {
+                font-size: 2rem;
+            }
+            
+            .article-image {
+                height: 250px;
+            }
+            
+            .article-actions {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .article-actions > div {
+                display: flex;
+                gap: 10px;
+            }
+        }
+    </style>
+</body>
+</html>

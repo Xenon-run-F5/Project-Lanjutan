@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="RevTech - Your premier technology magazine platform">
+    <title>RevTech | Create Article</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <script>
+        try { document.body.classList.add('reduced-animations'); } catch (e) { console.warn(e); }
+    </script>
+    <!-- Header -->
+    <header class="magazine-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="logo">
+                    <i class="fas fa-microchip" aria-hidden="true"></i>
+                    <a href="home.html" class="logo-link">
+                        <span class="logo-main">RevTech</span>
+
+                    </a>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <div class="nav-container">
+                    <ul class="nav-menu">
+                        <li><a href="home.html" class="nav-link">
+                            <i class="fas fa-home"></i>
+                            <span>Home</span>
+                        </a></li>
+                        <li><a href="#" id="profileToggle" class="nav-link profile-btn" style="display: none;">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="headerUsername">Profile</span>
+                        </a></li>
+                        <li><a href="#" id="logoutLink" class="nav-link logout-btn" style="display: none;">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Create/Edit Article Form -->
+        <section id="articleFormSection" class="auth-container">
+            <h2 id="formTitle">Create New Article</h2>
+            <form id="articleForm">
+                <div class="form-group">
+                    <label for="articleTitleInput">Article Title</label>
+                    <input type="text" id="articleTitleInput" placeholder="Enter a compelling title" required>
+                </div>
+                <div class="form-group">
+                    <label for="articleCategory">Category</label>
+                    <select id="articleCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="ai">Artificial Intelligence</option>
+                        <option value="motorcycle">Motorcycle</option>
+                        <option value="ev">Electric Vehicles</option>
+                        <option value="vehicles">Vehicles</option>
+                        <option value="web">Web Development</option>
+                        <option value="mobile">Mobile Technology</option>
+                        <option value="security">Cybersecurity</option>
+                        <option value="hardware">Hardware</option>
+                        <option value="cloud">Claude</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="articleImageInput">Article Image</label>
+                    <div class="file-upload" id="articleImageUpload">
+                        <i class="fas fa-cloud-upload-alt" aria-hidden="true"></i>
+                        <p>Click to upload article image</p>
+                        <span class="btn btn-outline">Choose File</span>
+                        <input type="file" id="articleImageInput" accept="image/*" style="display: none;">
+                        <img id="articleImagePreview" class="image-preview" alt="Article image preview">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="articleContentInput">Article Content</label>
+                    <textarea id="articleContentInput" placeholder="Write your article here..." rows="10"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="submitButton">Publish Article</button>
+                    <button type="button" id="cancelArticleForm" class="btn btn-outline">Cancel</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is logged in and is a Tech Writer
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (!currentUser) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            const normalizedRole = String(currentUser.role || '').trim().toLowerCase();
+            const isTechWriter = normalizedRole === 'tech writer' || Boolean(currentUser.authorId);
+            if (isTechWriter && currentUser.role !== 'Tech Writer') {
+                currentUser.role = 'Tech Writer';
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                const users = JSON.parse(localStorage.getItem('users')) || [];
+                const idx = users.findIndex(u => u.id === currentUser.id);
+                if (idx > -1) {
+                    users[idx].role = 'Tech Writer';
+                    localStorage.setItem('users', JSON.stringify(users));
+                }
+            }
+            if (!isTechWriter) {
+                window.location.href = 'home.html';
+                return;
+            }
+
+            // Update header
+            document.getElementById('headerUsername').textContent = currentUser.username;
+            document.getElementById('profileToggle').style.display = 'flex';
+            document.getElementById('logoutLink').style.display = 'flex';
+
+            // Check if editing existing article
+            const urlParams = new URLSearchParams(window.location.search);
+            const articleId = urlParams.get('id');
+            let editingArticle = null;
+
+            if (articleId) {
+                const articles = JSON.parse(localStorage.getItem('articles')) || [];
+                editingArticle = articles.find(a => String(a.id) === String(articleId));
+                
+                if (editingArticle && (editingArticle.author === currentUser.username || editingArticle.authorId === currentUser.id)) {
+                    document.getElementById('formTitle').textContent = 'Edit Article';
+                    document.getElementById('articleTitleInput').value = editingArticle.title;
+                    document.getElementById('articleCategory').value = editingArticle.category;
+                    document.getElementById('articleContentInput').value = editingArticle.content;
+                    document.getElementById('submitButton').textContent = 'Update Article';
+
+                    if (editingArticle.image) {
+                        document.getElementById('articleImagePreview').src = editingArticle.image;
+                        document.getElementById('articleImagePreview').classList.add('show');
+                        document.getElementById('articleImageUpload').classList.add('has-image');
+                        document.getElementById('articleImageUpload').querySelector('p').textContent = 'Image selected';
+                    }
+                } else {
+                    window.location.href = 'home.html';
+                    return;
+                }
+            }
+
+            // Event listeners
+            document.getElementById('articleImageUpload').addEventListener('click', function() {
+                document.getElementById('articleImageInput').click();
+            });
+
+            document.getElementById('articleImageInput').addEventListener('change', handleArticleImageUpload);
+
+            document.getElementById('articleForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                handleCreateArticle(currentUser, editingArticle);
+            });
+
+            document.getElementById('cancelArticleForm').addEventListener('click', function() {
+                window.location.href = 'home.html';
+            });
+
+            document.getElementById('logoutLink').addEventListener('click', function(e) {
+                e.preventDefault();
+                localStorage.removeItem('currentUser');
+                window.location.href = 'index.html';
+            });
+        });
+
+        function handleArticleImageUpload(e) {
+            const file = e.target.files[0];
+            if (file) {
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        document.getElementById('articleImagePreview').src = e.target.result;
+                        document.getElementById('articleImagePreview').classList.add('show');
+                        document.getElementById('articleImageUpload').classList.add('has-image');
+                        document.getElementById('articleImageUpload').querySelector('p').textContent = 'Image selected';
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    showToast('Please select a valid image file', 'error');
+                }
+            }
+        }
+
+        function handleCreateArticle(currentUser, editingArticle) {
+            const title = document.getElementById('articleTitleInput').value;
+            const category = document.getElementById('articleCategory').value;
+            const content = document.getElementById('articleContentInput').value;
+            
+            if (!title || !category || !content) {
+                showToast('Please fill all fields', 'error');
+                return;
+            }
+
+            let articleImage = null;
+            const articleImagePreview = document.getElementById('articleImagePreview');
+            if (articleImagePreview.src && articleImagePreview.classList.contains('show')) {
+                articleImage = articleImagePreview.src;
+            }
+
+            const articles = JSON.parse(localStorage.getItem('articles')) || [];
+            const userArticles = JSON.parse(localStorage.getItem('userArticles')) || {};
+
+            console.log('[handleCreateArticle] Starting...');
+            console.log('  - currentUser:', currentUser);
+            console.log('  - currentUser.id:', currentUser.id);
+            console.log('  - currentUser.username:', currentUser.username);
+            console.log('  - editingArticle:', editingArticle);
+
+            if (editingArticle) {
+                // Update existing article
+                const articleIndex = articles.findIndex(a => String(a.id) === String(editingArticle.id));
+                if (articleIndex > -1) {
+                    articles[articleIndex] = {
+                        ...articles[articleIndex],
+                        title,
+                        category,
+                        content,
+                        excerpt: content.substring(0, 150) + '...',
+                        date: new Date().toISOString().split('T')[0],
+                        image: articleImage || articles[articleIndex].image
+                    };
+                }
+
+                // Update user article index (store only IDs)
+                if (!userArticles[currentUser.username]) {
+                    userArticles[currentUser.username] = [];
+                }
+                const normalizedIds = userArticles[currentUser.username].map(item =>
+                    typeof item === 'object' ? item.id : item
+                );
+                if (!normalizedIds.includes(editingArticle.id)) {
+                    normalizedIds.unshift(editingArticle.id);
+                }
+                userArticles[currentUser.username] = normalizedIds;
+
+                showToast('Article updated successfully!', 'success');
+            } else {
+                // Create new article
+                const newArticle = {
+                    id: Date.now(),
+                    title,
+                    excerpt: content.substring(0, 150) + '...',
+                    author: currentUser.username,
+                    authorId: currentUser.id,
+                    date: new Date().toISOString().split('T')[0],
+                    category,
+                    content,
+                    image: articleImage
+                };
+
+                console.log('[handleCreateArticle] New article created:', newArticle);
+
+                articles.unshift(newArticle);
+                
+                // Add to user article index (store only IDs to avoid storage overflow)
+                if (!userArticles[currentUser.username]) {
+                    userArticles[currentUser.username] = [];
+                    console.log('[handleCreateArticle] Created new entry for user:', currentUser.username);
+                }
+                const normalizedIds = userArticles[currentUser.username].map(item =>
+                    typeof item === 'object' ? item.id : item
+                );
+                if (!normalizedIds.includes(newArticle.id)) {
+                    normalizedIds.unshift(newArticle.id);
+                }
+                userArticles[currentUser.username] = normalizedIds;
+
+                console.log('[handleCreateArticle] After adding to userArticles:');
+                console.log('  - userArticles[' + currentUser.username + ']:', userArticles[currentUser.username]);
+
+                showToast('Article published successfully!', 'success');
+            }
+
+            // Save data safely; only redirect when data is truly persisted
+            try {
+                localStorage.setItem('articles', JSON.stringify(articles));
+                localStorage.setItem('userArticles', JSON.stringify(userArticles));
+            } catch (err) {
+                console.error('[handleCreateArticle] Failed to save article data:', err);
+                showToast('Gagal menyimpan artikel (storage penuh). Hapus data lama lalu coba lagi.', 'error');
+                return;
+            }
+
+            console.log('[handleCreateArticle] Data saved to localStorage');
+            console.log('  - articles count:', articles.length);
+            console.log('  - userArticles keys:', Object.keys(userArticles));
+            console.log('  - userArticles[' + currentUser.username + '] count:', (userArticles[currentUser.username] || []).length);
+
+            // Ensure Home re-renders fresh and shows the latest article
+            setTimeout(() => {
+                window.location.href = 'home.html?refresh=' + Date.now();
+            }, 700);
+        }
+
+        function showToast(message, type = 'success', title = null) {
+            // Remove existing toasts
+            document.querySelectorAll('.toast').forEach(toast => toast.remove());
+
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            const defaultTitles = {
+                success: 'Success',
+                error: 'Error',
+                info: 'Info',
+                warning: 'Warning'
+            };
+            
+            const displayTitle = title || defaultTitles[type] || 'Notification';
+            const icon = getToastIcon(type);
+            
+            toast.innerHTML = `
+                <div class="toast-icon-panel">
+                    <i class="fas fa-${icon}"></i>
+                </div>
+                <div class="toast-content">
+                    <div class="toast-header">
+                        <h3 class="toast-title">${displayTitle}</h3>
+                    </div>
+                    <p class="toast-message">${message}</p>
+                </div>
+                <button class="toast-close" onclick="this.closest('.toast').click()">&times;</button>
+            `;
+            
+            // Close on click
+            toast.addEventListener('click', function() {
+                toast.classList.remove('show');
+                toast.classList.add('hide');
+                setTimeout(() => {
+                    if (toast.parentNode) {
+                        document.body.removeChild(toast);
+                    }
+                }, 300);
+            });
+            
+            document.body.appendChild(toast);
+            
+            // Trigger animation
+            setTimeout(() => toast.classList.add('show'), 10);
+            
+            // Auto-dismiss after 3 seconds
+            setTimeout(() => {
+                if (toast.parentNode) {
+                    toast.classList.remove('show');
+                    toast.classList.add('hide');
+                    setTimeout(() => {
+                        if (toast.parentNode) {
+                            document.body.removeChild(toast);
+                        }
+                    }, 300);
+                }
+            }, 3000);
+        }
+
+        function getToastIcon(type) {
+            switch(type) {
+                case 'success': return 'check-circle';
+                case 'error': return 'exclamation-circle';
+                case 'info': return 'info-circle';
+                case 'warning': return 'exclamation-triangle';
+                default: return 'info-circle';
+            }
+        }
+    </script>
+</body>
+</html>

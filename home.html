@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="RevTech - Learn coding, web development, and technology tutorials">
+    <title>RevTech | Home</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header dengan gaya modern-->
+    <header class="magazine-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="logo">
+                    <i class="fas fa-microchip" aria-hidden="true"></i>
+                    <a href="home.html" class="logo-link">
+
+
+                    </a>
+                </div>
+            </div>
+            
+            <nav class="main-nav">
+                <div class="nav-container">
+                    <ul class="nav-menu">
+                        <li><a href="home.html" class="nav-link active">
+                            <i class="fas fa-home"></i>
+                            <span>Home</span>
+                        </a></li>
+                        <li><a href="create-article.html" id="createArticleBtn" class="nav-link create-btn" style="display: none;">
+                            <i class="fas fa-plus"></i>
+                            <span>Write Article</span>
+                        </a></li>
+                        <li class="nav-divider"></li>
+                        <li><a href="#" id="profileToggle" class="nav-link profile-btn" style="display: none;">
+                            <span class="header-avatar" id="headerAvatar"><i class="fas fa-user-circle"></i></span>
+                            <span id="headerUsername">Profile</span>
+                        </a></li>
+                        <li><a href="#" id="logoutLink" class="nav-link logout-btn" style="display: none;">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Sidebar Profile -->
+    <aside class="magazine-sidebar" id="profileSidebar" aria-hidden="true">
+        <div class="sidebar-header">
+            <div class="profile-header">
+                <div class="profile-avatar-sidebar" id="sidebarAvatar">
+                    <i class="fas fa-user" aria-hidden="true"></i>
+                </div>
+                <div class="profile-info-sidebar">
+                    <h3 id="sidebarName">Username</h3>
+                    <p class="sidebar-id" id="sidebarId">ID: --</p>
+                    <p id="sidebarEmail">user@example.com</p>
+                    <span class="role-badge" id="sidebarRole">Reader</span>
+                </div>
+            </div>
+            <button class="sidebar-close" id="closeSidebar" aria-label="Close sidebar">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="sidebar-content">
+            <div class="sidebar-menu">
+                <div class="sidebar-menu-item active" data-section="bookmarks">
+                    <i class="fas fa-bookmark"></i>
+                    <span>Bookmarks</span>
+                </div>
+                <div class="sidebar-menu-item" data-section="history">
+                    <i class="fas fa-history"></i>
+                    <span>Reading History</span>
+                </div>
+                <div class="sidebar-menu-item" data-section="myArticles" id="sidebarMyArticlesTab" style="display: none;">
+                    <i class="fas fa-newspaper"></i>
+                    <span>My Articles</span>
+                </div>
+            </div>
+
+            <div class="sidebar-sections">
+                <div class="sidebar-section active" id="bookmarksSidebarSection">
+                    <h3 class="section-title">
+                        <i class="fas fa-bookmark"></i>
+                        Your Bookmarks
+                    </h3>
+                    <div class="sidebar-list" id="sidebarBookmarksList">
+                        <div class="empty-state-sidebar">
+                            <i class="fas fa-bookmark"></i>
+                            <p>No bookmarks yet</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section" id="historySidebarSection">
+                    <h3 class="section-title">
+                        <i class="fas fa-history"></i>
+                        Reading History
+                    </h3>
+                    <div class="sidebar-list" id="sidebarHistoryList">
+                        <div class="empty-state-sidebar">
+                            <i class="fas fa-history"></i>
+                            <p>No reading history yet</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section" id="myArticlesSidebarSection">
+                    <h3 class="section-title">
+                        <i class="fas fa-newspaper"></i>
+                        My Articles
+                    </h3>
+                    <div class="sidebar-list" id="sidebarMyArticlesList">
+                        <div class="empty-state-sidebar">
+                            <i class="fas fa-newspaper"></i>
+                            <p>No articles created yet</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-danger btn-full" id="deleteAllArticlesBtn" style="display: none;">
+                        <i class="fas fa-trash"></i>
+                        Delete All My Articles
+                    </button>
+                </div>
+            </div>
+
+            <div class="sidebar-actions">
+                <button class="btn btn-outline btn-full" id="editProfileBtn">
+                    <i class="fas fa-edit"></i>
+                    Edit Profile
+                </button>
+                <button class="btn btn-danger btn-full" id="deleteAccountBtn">
+                    <i class="fas fa-user-slash"></i>
+                    Delete Account
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="mainContent">
+        <!-- Hero Section -->
+        <section class="magazine-hero">
+            <div class="hero-container custom-hero">
+                <div class="hero-left">
+                    <div class="hero-badge">
+                        <span>LEARN CODING</span>
+                    </div>
+                    <h1 class="hero-title" style="font-size:3.5rem; font-weight:800; margin-bottom:1rem;">RevTech</h1>
+                    <p class="hero-description" style="font-size:1.4rem; margin-bottom:2.5rem;">Belajar programming (<em>coding</em>) dengan tutorial yang mudah dipahami dan artikel yang cocok.</p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary btn-lg">Mulai Belajar</button>
+                        <button class="btn btn-outline btn-lg">Join Newsletter</button>
+                    </div>
+                </div>
+                <div class="hero-right">
+                    <div class="petani-illustration">
+                        <!-- Floating icons -->
+                        <div class="floating-icon java"><i class="fab fa-java"></i></div>
+                        <div class="floating-icon python"><i class="fab fa-python"></i></div>
+                        <div class="floating-icon js">JS</div>
+                        <div class="floating-icon c">C</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="categories-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">KATEGORI</span>
+                    <h2 class="section-title">Mau belajar apa hari ini?</h2>
+                    <p class="section-subtitle">Temukan tutorial berdasarkan minatmu</p>
+                </div>
+
+                <div class="categories-grid">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h3>Basic Programming</h3>
+                        <p>Baca tutorial dasar-dasar pemrograman menggunakan C, C++, C#, Java, Javascript, dan masih banyak lagi.</p>
+                        <a href="#" class="category-link" aria-label="Lihat kategori Basic Programming">
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h3>Web Programming</h3>
+                        <p>Baca tutorial cara membuat web. Mulai dari HTML, CSS, JS, PHP, MySQL, Codeigniter, React, dan masih banyak lagi.</p>
+                        <a href="#" class="category-link" aria-label="Lihat kategori Web Programming">
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <h3>Tutorial Lainnya</h3>
+                        <p>Baca tutorial dalam kategori lainnya seperti Mobile programming, Game programming, IoT, Blockchain, dan masih banyak lagi.</p>
+                        <a href="#" class="category-link" aria-label="Lihat kategori Tutorial Lainnya">
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Articles Section -->
+        <section class="featured-section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-badge">
+                        <i class="fas fa-fire"></i>
+                        TERBARU
+                    </div>
+                    <h2 class="section-title">Apa yang baru di RevTech?</h2>
+                    <p class="section-subtitle">Artikel fresh dan hangat langsung dari expert writers</p>
+                </div>
+
+                <!-- Search and Filter Bar -->
+                <div class="search-filter-container">
+                    <div class="search-box featured-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Cari tutorial, artikel, atau topik...">
+                        <button class="search-btn">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    <div class="filter-group">
+                        <select class="filter-select" id="categoryFilter">
+                            <option value="">Semua Kategori</option>
+                            <option value="python">Python</option>
+                            <option value="javascript">JavaScript</option>
+                            <option value="php">PHP</option>
+                            <option value="java">Java</option>
+                            <option value="cpp">C++</option>
+                            <option value="web">Web Development</option>
+                            <option value="mobile">Mobile Development</option>
+                            <option value="database">Database</option>
+                            <option value="frameworks">Framework & Library</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Articles Grid -->
+                <div class="magazine-grid" id="articlesContainer">
+                    <!-- Articles will be rendered here by JavaScript -->
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-state-magazine" id="emptyState" style="display: none;">
+                    <div class="empty-icon">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    <h3>Artikel tidak ditemukan</h3>
+                    <p>Coba sesuaikan pencarian atau filter untuk menemukan apa yang kamu cari.</p>
+                    <button class="btn btn-primary" onclick="clearSearch()">
+                        <i class="fas fa-times"></i>
+                        Hapus Pencarian
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="newsletter-section">
+            <div class="container">
+                <div class="newsletter-content">
+                    <div class="newsletter-text">
+                        <h3>Biar gak ketinggalan update...</h3>
+                        <p>Subscribe newsletter Revtech agar kamu bisa dapat info dan tips belajar coding langsung ke email</p>
+                    </div>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Masukkan email kamu">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i>
+                            Subscribe
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Edit Profile Modal -->
+    <div id="editProfileModal" class="modal magazine-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Profile</h2>
+                <span class="close" aria-label="Close modal">&times;</span>
+            </div>
+            
+            <div class="profile-section">
+                <div class="profile-avatar" id="profileAvatarDisplay">
+                    <i class="fas fa-user" aria-hidden="true"></i>
+                    <button type="button" class="profile-avatar-edit" id="editAvatarBtn" aria-label="Edit profile picture">
+                        <i class="fas fa-camera" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <input type="file" id="avatarInput" accept="image/*" class="visually-hidden">
+                <img id="avatarImage" class="image-preview" alt="Avatar image preview">
+                <div class="profile-name" id="profileNameDisplay">Username</div>
+                <div class="profile-bio" id="profileBioDisplay">No bio yet</div>
+                <button type="button" class="btn btn-primary btn-sm" id="uploadPhotoBtn" style="margin-top: 15px; width: 100%;">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    Upload Photo
+                </button>
+            </div>
+
+            <form id="editProfileForm" class="modal-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editUsername">Username</label>
+                        <input type="text" id="editUsername" placeholder="Your username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editEmail">Email</label>
+                        <input type="email" id="editEmail" placeholder="your.email@example.com" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editBio">Bio</label>
+                    <textarea id="editBio" placeholder="Tell us about yourself..." rows="4"></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i>
+                        Update Profile
+                    </button>
+                    <button type="button" class="btn btn-outline close-modal">
+                        <i class="fas fa-times"></i>
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="magazine-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-code"></i>
+                        <span>RevTech</span>
+                    </div>
+                    <p>Belajar programming(coding) dengan tutorial yang mudah dipahami dan artikel yang cocok.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Belajar</h4>
+                    <ul>
+                        <li><a href="#">Basic Programming</a></li>
+                        <li><a href="#">Web Development</a></li>
+                        <li><a href="#">Mobile Development</a></li>
+                        <li><a href="#">Database</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>RevTech</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 RevTech. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    
+    <script src="home.js"></script>
+</body>
+</html>

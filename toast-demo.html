@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toast Notifications Demo</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: var(--primary-dark);
+        }
+        .demo-container {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            max-width: 500px;
+        }
+        .demo-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        .demo-success {
+            background: linear-gradient(135deg, #00b894, #00d2d3);
+            color: white;
+        }
+        .demo-error {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+            color: white;
+        }
+        .demo-info {
+            background: linear-gradient(135deg, #0984e3, #6c5ce7);
+            color: white;
+        }
+        .demo-warning {
+            background: linear-gradient(135deg, #fdcb6e, #feca57);
+            color: var(--dark);
+        }
+        .demo-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <button class="demo-btn demo-success" onclick="showToast('Bookmark berhasil disimpan!', 'success', '✓ Success')">
+            Success
+        </button>
+        <button class="demo-btn demo-error" onclick="showToast('Gagal menyimpan data!', 'error', '✗ Error')">
+            Error
+        </button>
+        <button class="demo-btn demo-info" onclick="showToast('Artikel ditambahkan ke bookmark', 'info', 'ℹ Info')">
+            Info
+        </button>
+        <button class="demo-btn demo-warning" onclick="showToast('Perubahan belum tersimpan', 'warning', '⚠ Warning')">
+            Warning
+        </button>
+    </div>
+
+    <script>
+        function showToast(message, type = 'success', title = null) {
+            // Remove existing toasts
+            document.querySelectorAll('.toast').forEach(toast => toast.remove());
+
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            const defaultTitles = {
+                success: 'Success',
+                error: 'Error',
+                info: 'Info',
+                warning: 'Warning'
+            };
+            
+            const displayTitle = title || defaultTitles[type] || 'Notification';
+            const icon = getToastIcon(type);
+            
+            toast.innerHTML = `
+                <div class="toast-icon-panel">
+                    <i class="fas fa-${icon}"></i>
+                </div>
+                <div class="toast-content">
+                    <div class="toast-header">
+                        <h3 class="toast-title">${displayTitle}</h3>
+                    </div>
+                    <p class="toast-message">${message}</p>
+                </div>
+                <button class="toast-close" onclick="this.closest('.toast').click()">&times;</button>
+            `;
+            
+            // Close on click
+            toast.addEventListener('click', function() {
+                toast.classList.remove('show');
+                toast.classList.add('hide');
+                setTimeout(() => {
+                    if (toast.parentNode) {
+                        document.body.removeChild(toast);
+                    }
+                }, 300);
+            });
+            
+            document.body.appendChild(toast);
+            
+            // Trigger animation
+            setTimeout(() => toast.classList.add('show'), 10);
+            
+            // Auto-dismiss after 3 seconds
+            setTimeout(() => {
+                if (toast.parentNode) {
+                    toast.classList.remove('show');
+                    toast.classList.add('hide');
+                    setTimeout(() => {
+                        if (toast.parentNode) {
+                            document.body.removeChild(toast);
+                        }
+                    }, 300);
+                }
+            }, 3000);
+        }
+
+        function getToastIcon(type) {
+            switch(type) {
+                case 'success': return 'check-circle';
+                case 'error': return 'times-circle';
+                case 'info': return 'info-circle';
+                case 'warning': return 'exclamation-triangle';
+                default: return 'info-circle';
+            }
+        }
+    </script>
+</body>
+</html>

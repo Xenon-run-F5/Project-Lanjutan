@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="RevTech - Your premier technology magazine platform">
+    <title>RevTech | Login</title>
+
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+    <script>
+        try { document.body.classList.add('reduced-animations'); } catch (e) { console.warn(e); }
+    </script>
+    <!-- Header dengan navbar -->
+    <header class="magazine-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="logo">
+                    <i class="fas fa-microchip" aria-hidden="true"></i>
+                    <a href="index.html" class="logo-link">
+                        <span class="logo-main">RevTech</span>
+                    </a>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <div class="nav-container">
+                    <ul class="nav-menu">
+                        <li><a href="home.html" class="nav-link">
+                            <i class="fas fa-home"></i>
+                            <span>Home</span>
+                        </a></li>
+                        <li><a href="register.html" class="nav-link">
+                            <i class="fas fa-user-plus"></i>
+                            <span>Register</span>
+                        </a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Login Page -->
+        <section id="loginPage" class="auth-container">
+            <h2 style="text-align: center;">RevTech Access</h2>
+            
+            <!-- Role Selection for Login -->
+             <div class="role-selection">
+                <div class="role-option selected" data-role="Reader">
+                    <i class="fas fa-user" aria-hidden="true"></i>
+                    <div>Reader</div>
+                </div>
+                <div class="role-option" data-role="Tech Writer">
+                    <i class="fas fa-pen-nib" aria-hidden="true"></i>
+                    <div>Tech Writer</div>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginUsername">
+                        <span id="loginUsernameLabel">Username</span>
+                        <span style="color: var(--accent)">*</span>
+                    </label>
+                    <input type="text" id="loginUsername" placeholder="Enter your username" required>
+                </div>
+
+                <!-- Author ID Field for Tech Writer Login -->
+                <div class="form-group" id="authorIdLoginGroup" style="display: none;">
+                    <label for="authorIdLogin">
+                        Author ID 
+                        <span style="color: var(--accent)">*</span>
+                    </label>
+                    <input type="text" id="authorIdLogin" placeholder="Enter your author ID">
+                    <small style="color: var(--text-muted); font-size: 12px;">
+                        Required for Tech Writer login
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">
+                        Password 
+                        <span style="color: var(--accent)">*</span>
+                    </label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required>
+                    <span class="password-toggle" id="toggleLoginPassword" role="button" aria-label="Toggle password visibility">
+                        <i class="fas fa-eye" aria-hidden="true"></i>
+                    </span>
+                </div>
+
+                <div class="forgot-password">
+                    <a href="#" id="forgotPasswordLink">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    Sign In
+                </button>
+
+                <div style="text-align: center; margin-top: 20px;">
+                    <p style="color: var(--text-muted);">
+                        Don't have an account? 
+                        <a href="register.html" style="color: var(--secondary); text-decoration: none; font-weight: 600;">
+                            Create Account
+                        </a>
+                    </p>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <!-- Forgot Password Modal -->
+    <div id="forgotPasswordModal" class="modal">
+        <div class="modal-content">
+            <span class="close" aria-label="Close modal">&times;</span>
+            <h2>Reset Password</h2>
+            <form id="forgotPasswordForm">
+                <div class="form-group">
+                    <label for="resetEmail">Email Address</label>
+                    <input type="email" id="resetEmail" placeholder="Enter your email address" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Send Reset Link</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is already logged in
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (currentUser) {
+                window.location.href = 'home.html';
+            }
+
+            // Role selection for login
+            document.querySelectorAll('.role-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    document.querySelectorAll('.role-option').forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+                    
+                    // Show/hide author ID field based on selected role
+                    const authorIdGroup = document.getElementById('authorIdLoginGroup');
+                    const usernameLabel = document.getElementById('loginUsernameLabel');
+                    
+                    if (this.dataset.role === 'Tech Writer') {
+                        authorIdGroup.style.display = 'block';
+                        usernameLabel.textContent = 'Username or Email';
+                    } else {
+                        authorIdGroup.style.display = 'none';
+                        usernameLabel.textContent = 'Username';
+                    }
+                });
+            });
+
+            // Login form submission
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                handleLogin();
+            });
+
+            // Password toggle
+            document.getElementById('toggleLoginPassword').addEventListener('click', function() {
+                const input = document.getElementById('loginPassword');
+                const icon = this.querySelector('i');
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.className = 'fas fa-eye-slash';
+                } else {
+                    input.type = 'password';
+                    icon.className = 'fas fa-eye';
+                }
+            });
+
+            // Forgot password modal
+            document.getElementById('forgotPasswordLink').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('forgotPasswordModal').style.display = 'block';
+            });
+
+            // Close modal
+            document.querySelector('.close').addEventListener('click', function() {
+                document.getElementById('forgotPasswordModal').style.display = 'none';
+            });
+
+            // Forgot password form
+            document.getElementById('forgotPasswordForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                handleForgotPassword();
+            });
+
+            // Close modal when clicking outside
+            window.addEventListener('click', function(e) {
+                if (e.target === document.getElementById('forgotPasswordModal')) {
+                    document.getElementById('forgotPasswordModal').style.display = 'none';
+                }
+            });
+        });
+
+        function handleLogin() {
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+            const role = document.querySelector('.role-option.selected').dataset.role;
+            const authorId = document.getElementById('authorIdLogin').value;
+            
+            if (!username || !password) {
+                showToast('Please enter username and password', 'error');
+                return;
+            }
+
+            // For Tech Writer login, require author ID
+            if (role === 'Tech Writer' && !authorId) {
+                showToast('Author ID is required for Tech Writer login', 'error');
+                return;
+            }
+
+            // Get users from localStorage
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            let user;
+            
+            if (role === 'Tech Writer') {
+                // For Tech Writers, check both username/email and author ID
+                user = users.find(u => 
+                    (u.username === username || u.email === username) && 
+                    u.password === password && 
+                    u.role === 'Tech Writer' &&
+                    u.authorId === authorId
+                );
+            } else {
+                // For Readers, just check username/email and password
+                user = users.find(u => 
+                    (u.username === username || u.email === username) && 
+                    u.password === password && 
+                    u.role === 'Reader'
+                );
+            }
+            
+            if (user) {
+                // Store current user in localStorage
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                showToast('Login successful!', 'success');
+                setTimeout(() => {
+                    window.location.href = 'home.html';
+                }, 1000);
+            } else {
+                if (role === 'Tech Writer') {
+                    showToast('Invalid username, author ID or password', 'error');
+                } else {
+                    showToast('Invalid username or password', 'error');
+                }
+            }
+        }
+
+        function handleForgotPassword() {
+            const email = document.getElementById('resetEmail').value;
+            
+            if (!email) {
+                showToast('Please enter your email address', 'error');
+                return;
+            }
+
+            // Simulate sending reset email
+            showToast('Password reset link has been sent to your email', 'info');
+            document.getElementById('forgotPasswordModal').style.display = 'none';
+            document.getElementById('resetEmail').value = '';
+        }
+
+        function showToast(message, type = 'success', title = null) {
+            // Remove existing toasts
+            document.querySelectorAll('.toast').forEach(toast => toast.remove());
+
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            const defaultTitles = {
+                success: 'Success',
+                error: 'Error',
+                info: 'Info',
+                warning: 'Warning'
+            };
+            
+            const displayTitle = title || defaultTitles[type] || 'Notification';
+            const icon = getToastIcon(type);
+            
+            toast.innerHTML = `
+                <div class="toast-icon-panel">
+                    <i class="fas fa-${icon}"></i>
+                </div>
+                <div class="toast-content">
+                    <div class="toast-header">
+                        <h3 class="toast-title">${displayTitle}</h3>
+                    </div>
+                    <p class="toast-message">${message}</p>
+                </div>
+                <button class="toast-close" onclick="this.closest('.toast').click()">&times;</button>
+            `;
+            
+            // Close on click
+            toast.addEventListener('click', function() {
+                toast.classList.remove('show');
+                toast.classList.add('hide');
+                setTimeout(() => {
+                    if (toast.parentNode) {
+                        document.body.removeChild(toast);
+                    }
+                }, 300);
+            });
+            
+            document.body.appendChild(toast);
+            
+            // Trigger animation
+            setTimeout(() => toast.classList.add('show'), 10);
+            
+            // Auto-dismiss after 3 seconds
+            setTimeout(() => {
+                if (toast.parentNode) {
+                    toast.classList.remove('show');
+                    toast.classList.add('hide');
+                    setTimeout(() => {
+                        if (toast.parentNode) {
+                            document.body.removeChild(toast);
+                        }
+                    }, 300);
+                }
+            }, 3000);
+        }
+
+        function getToastIcon(type) {
+            switch(type) {
+                case 'success': return 'check-circle';
+                case 'error': return 'exclamation-circle';
+                case 'warning': return 'exclamation-triangle';
+                case 'info': return 'info-circle';
+                default: return 'info-circle';
+            }
+        }
+    </script>
+
+    <style>
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: var(--success);
+            color: var(--text-light);
+            padding: 16px 24px;
+            border-radius: 8px;
+            z-index: 1000;
+            box-shadow: 0 4px 12px var(--shadow-medium);
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.3s ease;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.error {
+            background-color: var(--accent);
+        }
+
+        .toast.info {
+            background-color: var(--info);
+        }
+
+        .toast.warning {
+            background-color: var(--warning);
+            color: var(--text-primary);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.8);
+        }
+
+        .modal-content {
+            background-color: var(--primary-light);
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 10px 25px var(--shadow-medium);
+            position: relative;
+            border: 1px solid var(--border-medium);
+        }
+
+        .close {
+            color: var(--text-muted);
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            position: absolute;
+            top: 15px;
+            right: 15px;
+        }
+
+        .close:hover {
+            color: var(--text-primary);
+        }
+    </style>
+</body>
+</html>
